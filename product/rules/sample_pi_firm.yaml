@@ -1,0 +1,56 @@
+# Sample attorney-defined qualification rules for a Texas PI firm.
+# In production, this lives in a per-firm config UI. For the prototype it's a YAML the
+# firm hands us in onboarding.
+
+firm:
+  name: "Example PI Firm, PLLC"
+  state: TX
+  bar_disclaimer: |
+    "Information you provide does not create an attorney-client relationship.
+    Past results do not guarantee future outcomes."
+
+practice_areas:
+  - auto_accident
+  - trucking
+  - slip_and_fall
+  - premises_liability
+
+# Hard disqualifiers — any one of these = decline.
+disqualifiers:
+  - reason: "outside jurisdiction"
+    rule: "incident_state != 'TX'"
+  - reason: "statute of limitations likely expired"
+    rule: "incident_date older than 2 years (TX SOL for personal injury)"
+  - reason: "no injury reported"
+    rule: "claimant reports no medical treatment AND no documented injury"
+  - reason: "at-fault driver"
+    rule: "claimant indicates they were primarily at fault (>50%) — TX modified comparative fault"
+
+# Soft signals that boost case strength score (0-100).
+boosters:
+  - "police report on file"
+  - "medical treatment within 72 hours of incident"
+  - "commercial vehicle / trucking involvement"
+  - "clear liability (rear-ended, red light run, drunk driver)"
+  - "multiple plaintiffs / passengers injured"
+  - "uninsured/underinsured motorist coverage present"
+
+# Routing tiers based on case strength score.
+routing:
+  - tier: "A"  # Top-priority sign-up call within 1 hr
+    min_score: 70
+  - tier: "B"  # Intake call within same business day
+    min_score: 40
+  - tier: "C"  # Email follow-up, low-priority queue
+    min_score: 20
+  - tier: "D"  # Decline; send referral to bar referral service
+    min_score: 0
+
+# Output requirements — engagement packet contents when tier A/B.
+engagement_packet:
+  include:
+    - retainer_agreement
+    - hipaa_authorization
+    - intake_summary_for_attorney
+    - first_call_script_for_paralegal
+  state_specific_disclosures: TX

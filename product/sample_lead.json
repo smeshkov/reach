@@ -1,0 +1,33 @@
+{
+  "lead_id": "demo-lead-001",
+  "channel": "web_form",
+  "received_at": "2026-05-23T23:47:12Z",
+  "claimant": {
+    "name": "Maria Sanchez",
+    "phone": "+1-512-555-0142",
+    "email": "maria.sanchez@example.com",
+    "preferred_contact": "phone"
+  },
+  "narrative": "I was rear-ended on I-35 in Austin two weeks ago by a FedEx truck. I went to the ER the same day and I've been seeing a chiropractor since. The other driver got a ticket. Insurance is calling me every day and I don't know what to do.",
+  "incident": {
+    "date": "2026-05-09",
+    "state": "TX",
+    "city": "Austin",
+    "type": "auto_accident",
+    "commercial_vehicle": true,
+    "police_report": true,
+    "primary_fault": "other_driver"
+  },
+  "injuries_reported": ["whiplash", "lower back pain"],
+  "medical_treatment": {
+    "ER_visit": true,
+    "follow_up_provider": "chiropractor",
+    "treatment_ongoing": true
+  },
+  "insurance_posture": {
+    "claimant_has_uim": true,
+    "spoken_to_adjuster": true,
+    "given_recorded_statement": false
+  },
+  "represented_by_other_counsel": false
+}

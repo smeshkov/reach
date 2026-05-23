@@ -30,3 +30,20 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Product runtime artifacts
+product/logs/*.jsonl
+product/.env
+
+# Node (in case we add a dashboard later)
+node_modules/
+dist/
+build/
